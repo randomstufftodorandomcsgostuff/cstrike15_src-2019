@@ -8,23 +8,37 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout with submodules
+      - name: Checkout cstrike15_src-2019 with submodules
         uses: actions/checkout@v4
         with:
           submodules: recursive
+
+      - name: Checkout cstrike15_src for devtools/bin and dx9sdk
+        uses: actions/checkout@v4
+        with:
+          repository: randomstufftodorandomcsgostuff/cstrike15_src
+          path: src_2017
 
       - name: Setup MSVC x86
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x86
 
-      - name: Generate Visual Studio Solution
+      - name: Copy devtools\bin & dx9sdk, then Generate Solution
         shell: cmd
         run: |
+          xcopy /E /I /Y src_2017\devtools\bin devtools\bin
+          xcopy /E /I /Y src_2017\dx9sdk dx9sdk
           echo. | call CreateSolution.bat
-          dir *.sln
 
-      - name: Build Solution
+      - name: Build csgo_partner.sln
         shell: cmd
         run: |
-          for %%f in (*.sln) do msbuild "%%f" /p:Configuration=Release /p:Platform=Win32 /m /v:minimal
+          msbuild csgo_partner.sln /p:Configuration=Release /p:Platform=Win32 /m /v:minimal
+
+      - name: Upload Compiled Binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: cstrike15-2019-x86-binaries
+          path: game/
+          retention-days: 5
