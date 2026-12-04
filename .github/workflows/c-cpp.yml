@@ -1,0 +1,20 @@
+name: Add Submodule
+on:
+  workflow_dispatch:
+
+
+jobs:
+  add-submodule:
+    permissions: 
+      contents: write
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - run: |
+           git config user.name "github-actions"
+           git config user.email "github-actions@github.com"
+           git submodule add https://github.com/randomstufftodorandomcsgostuff/source-thirdparty external/source-thirdparty
+           git commit -m "Add submodule" && git push
