@@ -15,7 +15,7 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git submodule add --force https://github.com/randomstufftodorandomcsgostuff/source-physics external/ivp
+          git submodule add --force https://github.com/randomstufftodorandomcsgostuff/source-engine-libs external/lib
           git commit -m "Add source-thirdparty submodule"
           git push origin HEAD:main
 
