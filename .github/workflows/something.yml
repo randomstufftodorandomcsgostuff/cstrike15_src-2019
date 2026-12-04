@@ -1,0 +1,21 @@
+name: Move Submodule
+on:
+  workflow_dispatch:
+
+jobs:
+  move-submodule:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git mv external/source-thirdparty thirdparty
+          git commit -m "Move submodule to thirdparty"
+          git push
