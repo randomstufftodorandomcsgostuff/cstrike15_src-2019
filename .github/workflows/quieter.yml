@@ -24,18 +24,20 @@ jobs:
         with:
           arch: x86
 
-      - name: Copy devtools\bin, dx9sdk & missing thirdparty, then Generate Solution
+      - name: Copy dependencies, Patch VPC RegKey & Generate Solution
         shell: cmd
         run: |
           xcopy /E /I /Y src_2017\devtools\bin devtools\bin
           xcopy /E /I /Y src_2017\dx9sdk dx9sdk
           xcopy /E /I /D /Y src_2017\thirdparty thirdparty
+          reg add "HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\10.0\Projects\{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}" /v DefaultProjectExtension /t REG_SZ /d vcxproj /f
+          reg add "HKLM\SOFTWARE\Microsoft\VisualStudio\10.0\Projects\{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}" /v DefaultProjectExtension /t REG_SZ /d vcxproj /f
           echo. | call CreateSolution.bat
 
       - name: Build csgo_partner.sln
         shell: cmd
         run: |
-          msbuild csgo_partner.sln /p:Configuration=Release /p:Platform=Win32 /m /v:minimal
+          msbuild csgo_partner.sln /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v143 /m /v:minimal
 
       - name: Upload Compiled Binaries
         uses: actions/upload-artifact@v4
