@@ -16,6 +16,6 @@ jobs:
       - run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git mv external/source-thirdparty thirdparty
+          git mv external/ivp ivp
           git commit -m "Move submodule to thirdparty"
           git push
