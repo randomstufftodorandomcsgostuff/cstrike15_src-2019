@@ -13,7 +13,7 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Checkout cstrike15_src for devtools/bin and dx9sdk
+      - name: Checkout cstrike15_src for devtools/bin, dx9sdk, and thirdparty
         uses: actions/checkout@v4
         with:
           repository: randomstufftodorandomcsgostuff/cstrike15_src
@@ -24,11 +24,12 @@ jobs:
         with:
           arch: x86
 
-      - name: Copy devtools\bin & dx9sdk, then Generate Solution
+      - name: Copy devtools\bin, dx9sdk & missing thirdparty, then Generate Solution
         shell: cmd
         run: |
           xcopy /E /I /Y src_2017\devtools\bin devtools\bin
           xcopy /E /I /Y src_2017\dx9sdk dx9sdk
+          xcopy /E /I /D /Y src_2017\thirdparty thirdparty
           echo. | call CreateSolution.bat
 
       - name: Build csgo_partner.sln
