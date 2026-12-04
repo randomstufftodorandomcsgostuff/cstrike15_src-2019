@@ -1,0 +1,30 @@
+name: Build cstrike15_src-2019 x86
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-x86:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSVC x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Generate Visual Studio Solution
+        shell: cmd
+        run: |
+          echo. | call CreateSolution.bat
+          dir *.sln
+
+      - name: Build Solution
+        shell: cmd
+        run: |
+          for %%f in (*.sln) do msbuild "%%f" /p:Configuration=Release /p:Platform=Win32 /m /v:minimal
