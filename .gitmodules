@@ -4,3 +4,6 @@
 [submodule "external/ivp"]
 	path = ivp
 	url = https://github.com/randomstufftodorandomcsgostuff/source-physics
+[submodule "external/lib"]
+	path = external/lib
+	url = https://github.com/randomstufftodorandomcsgostuff/source-engine-libs
