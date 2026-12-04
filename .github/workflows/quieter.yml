@@ -34,10 +34,16 @@ jobs:
           reg add "HKLM\SOFTWARE\Microsoft\VisualStudio\10.0\Projects\{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}" /v DefaultProjectExtension /t REG_SZ /d vcxproj /f
           echo. | call CreateSolution.bat
 
-      - name: Build csgo_partner.sln
+      - name: Build csgo_partner.sln & Capture First 30 Errors
         shell: cmd
         run: |
-          msbuild csgo_partner.sln /p:Configuration=Release /p:Platform=Win32 /p:PlatformToolset=v143 /m /v:minimal
+          set CL=/D_SILENCE_STDEXT_HASH_DEPRECATION_WARNINGS /D_CRT_SECURE_NO_WARNINGS /Zc:strictStrings-
+          msbuild csgo_partner.sln /p:Configuration=Release /p:Platform=Win32 /m:1 /v:minimal /flp1:errorsonly;logfile=errors.txt
+          if errorlevel 1 (
+            echo === FIRST 30 ERRORS ===
+            powershell -NoProfile -Command "Get-Content errors.txt -TotalCount 30"
+            exit /b 1
+          )
 
       - name: Upload Compiled Binaries
         uses: actions/upload-artifact@v4
