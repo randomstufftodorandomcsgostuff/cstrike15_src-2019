@@ -2,5 +2,5 @@
 	path = thirdparty
 	url = https://github.com/randomstufftodorandomcsgostuff/source-thirdparty
 [submodule "external/ivp"]
-	path = external/ivp
+	path = ivp
 	url = https://github.com/randomstufftodorandomcsgostuff/source-physics
